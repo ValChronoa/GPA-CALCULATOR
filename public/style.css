@@ -353,3 +353,166 @@ body {
   .main { padding: 0; max-width: none; }
   .term-body { display: block !important; }
 }
+
+/* ===================== MOBILE VIEW ===================== */
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  /* Turn fixed left sidebar into compact top nav */
+  .sidebar {
+    width: 100%;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .avatar-wrap,
+  .nav-label {
+    display: none;
+  }
+  .nav-list {
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding-bottom: 4px;
+  }
+  .nav-item {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    font-size: 12px;
+    background: #2d3f4f;
+  }
+  .sidebar-footer {
+    padding-top: 8px;
+    border-top: 1px solid #334155;
+  }
+  .logout-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  /* Breathing room & clean heading size */
+  .main {
+    padding: 16px 14px 40px;
+    width: 100%;
+  }
+  .page-title {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* Stack student banner + 3 KPI boxes evenly */
+  .banner-card {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .banner-left {
+    gap: 12px;
+  }
+  .banner-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .student-name {
+    font-size: 15px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .kpi-box {
+    min-width: 0;
+    padding: 8px 6px;
+  }
+  .kpi-val {
+    font-size: 16px;
+  }
+  .kpi-lbl {
+    font-size: 10px;
+  }
+
+  /* Full-width search & wrapping buttons */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .search-input,
+  #analyticsScope {
+    width: 100% !important;
+  }
+  .toolbar-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .toolbar-actions .btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  /* Compact cards & horizontal scroll for wide tables */
+  .card {
+    padding: 14px 12px;
+    overflow-x: auto;
+  }
+  .term-header {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .term-title {
+    font-size: 14px;
+  }
+  .term-body {
+    padding: 0 12px 12px;
+    overflow-x: auto;
+  }
+  .data-table {
+    font-size: 12px;
+    min-width: 460px;
+  }
+  .data-table th,
+  .data-table td {
+    padding: 8px 6px;
+    white-space: nowrap;
+  }
+
+  /* Stack 2-column form grids on narrow phones */
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  /* Keep analytics KPIs 2x2 */
+  .analytics-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .analytics-kpi {
+    padding: 10px 12px;
+  }
+  .analytics-kpi .val {
+    font-size: 18px;
+  }
+
+  /* Modal & Toast fit cleanly */
+  .modal {
+    padding: 18px 16px;
+    width: 94vw;
+  }
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    text-align: center;
+  }
+}
