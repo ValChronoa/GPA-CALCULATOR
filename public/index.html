@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Lifeprint | Academic Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN / REGISTER LANDING PAGE -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo">CL</div>
+        <div>
+          <div class="auth-eyebrow">COLLEGE LIFEPRINT</div>
+          <h2>Academic Record Portal</h2>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth="login">Sign In</button>
+        <button class="auth-tab" data-auth="register">New Student</button>
+      </div>
+
+      <form id="loginForm" class="auth-form active">
+        <p class="auth-hint">Sign in with your Student ID and password. Seeded password: <code>pass</code> + ID.</p>
+        <label>Student ID
+          <input type="text" id="loginIdInput" placeholder="e.g. 260411" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPasswordInput" placeholder="e.g. pass260411" required />
+        </label>
+        <label>Quick Select (Seeded Students)
+          <select id="loginQuickSelect">
+            <option value="">— Choose a student —</option>
+          </select>
+        </label>
+        <button type="submit" class="btn primary full">Sign In to Portal</button>
+      </form>
+
+      <form id="registerForm" class="auth-form">
+        <p class="auth-hint">Create a new student profile saved directly to <code>profile.txt</code>.</p>
+        <label>Student ID
+          <input type="text" id="regId" placeholder="e.g. 260999" required />
+        </label>
+        <label>Password
+          <input type="password" id="regPassword" placeholder="Create a password" required />
+        </label>
+        <div class="form-grid-2">
+          <label>Last Name
+            <input type="text" id="regLast" placeholder="CABIGON" required />
+          </label>
+          <label>First Name
+            <input type="text" id="regFirst" placeholder="STEPHEN JOHN" required />
+          </label>
+        </div>
+        <div class="form-grid-2">
+          <label>Middle Name (Optional)
+            <input type="text" id="regMiddle" placeholder="V." />
+          </label>
+          <label>Required Units
+            <input type="number" id="regUnits" value="167" min="1" max="500" required />
+          </label>
+        </div>
+        <button type="submit" class="btn primary full">Create Account &amp; Enter</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN PORTAL -->
+  <div id="appShell" class="app hidden">
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <div class="avatar-circle" id="sidebarInitials">ST</div>
+      </div>
+
+      <div class="nav-label">MAIN NAVIGATION</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="grades">College Lifeprint / Grades</button>
+        <button class="nav-item" data-view="honors">Latin Honors Progress</button>
+        <button class="nav-item" data-view="deans">Dean's List Standing</button>
+        <button class="nav-item" data-view="breakdown">Subject Breakdown Tracker</button>
+        <button class="nav-item" data-view="extremes">Academic Analytics</button>
+        <button class="nav-item" data-view="profile">Profile Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn logout-btn">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-eyebrow">COLLEGE LIFEPRINT</div>
+      <h1 class="page-title" id="pageTitle">My Grades &amp; Academic Record</h1>
+
+      <section class="banner-card">
+        <div class="banner-left">
+          <div class="banner-avatar" id="bannerInitials">ST</div>
+          <div>
+            <div class="student-name" id="studentName">Loading...</div>
+            <div class="student-meta" id="studentMeta">—</div>
+          </div>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiOverall">0.00</div>
+            <div class="kpi-lbl">Overall GPA</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiUnits">0 / 167</div>
+            <div class="kpi-lbl">Units Earned</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-val" id="kpiTerms">0</div>
+            <div class="kpi-lbl">Terms Recorded</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: GRADES -->
+      <section id="view-grades" class="view active">
+        <div class="toolbar">
+          <input type="text" id="courseSearch" class="search-input" placeholder="Search course code..." />
+          <div class="toolbar-actions">
+            <button class="btn primary" id="openAddGradeBtn">+ Add Grade</button>
+            <button class="btn" id="expandAllBtn">Expand all</button>
+            <button class="btn" id="collapseAllBtn">Collapse all</button>
+            <button class="btn" onclick="window.print()">Print</button>
+          </div>
+        </div>
+        <div id="termsContainer"></div>
+      </section>
+
+      <!-- VIEW: LATIN HONORS -->
+      <section id="view-honors" class="view">
+        <div class="card">
+          <h3>Latin Honors Projection</h3>
+          <p class="muted">Requires no grade below 2.00, on-time completion, full enrollment, and no disciplinary sanction.</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Distinction</th>
+                <th>Minimum GPA</th>
+                <th>Status</th>
+                <th>Avg Needed</th>
+                <th>Target Mix (4.00 / 3.50 / 3.00)</th>
+              </tr>
+            </thead>
+            <tbody id="honorsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: DEAN'S LIST -->
+      <section id="view-deans" class="view">
+        <div class="card">
+          <h3>Dean's List History</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Units</th>
+                <th>Term GPA</th>
+                <th>Standing</th>
+              </tr>
+            </thead>
+            <tbody id="deansBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VIEW: BREAKDOWN TRACKER -->
+      <section id="view-breakdown" class="view">
+        <div class="card">
+          <h3>Subject Breakdown Tracker</h3>
+          <p class="muted">
+            Click any subject to expand it and log raw scores. Up to <strong>6 color-coded breakdowns</strong> per subject, strictly capped at <strong>100% total</strong>.
+            Official grades remain independent — this acts as a live WPA/GPA checker.
+          </p>
+
+          <div class="toolbar" style="margin-top:14px;">
+            <input type="text" id="breakdownSearch" class="search-input" placeholder="Filter subject..." />
+            <div class="toolbar-actions">
+              <button type="button" class="btn" id="expandBreakdownBtn">Expand all</button>
+              <button type="button" class="btn" id="collapseBreakdownBtn">Collapse all</button>
+            </div>
+          </div>
+
+          <div id="breakdownContainer"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: ACADEMIC ANALYTICS -->
+      <section id="view-extremes" class="view">
+        <div class="card">
+          <div class="toolbar" style="margin-bottom: 18px;">
+            <div>
+              <h3>Academic Analytics</h3>
+              <p class="muted" style="margin:2px 0 0;">Grade distribution, term momentum, and extremes across your record.</p>
+            </div>
+            <div class="toolbar-actions">
+              <select id="analyticsScope" class="search-input" style="width:190px;">
+                <option value="all">Overall Record</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="analytics-kpi-grid" id="analyticsKpis"></div>
+
+          <div class="analytics-grid">
+            <div class="analytics-panel">
+              <h4>Grade Distribution</h4>
+              <div id="gradeDistBars" class="dist-list"></div>
+            </div>
+
+            <div class="analytics-panel">
+              <h4>Highest &amp; Lowest Subjects</h4>
+              <div id="extremesContainer"></div>
+            </div>
+          </div>
+
+          <div class="analytics-panel" style="margin-top:16px;">
+            <h4>Term GPA Progression</h4>
+            <div id="termTrendChart" class="trend-chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: PROFILE -->
+      <section id="view-profile" class="view">
+        <div class="card">
+          <h3>Student Profile Settings</h3>
+          <p class="muted">Structured name fields ensure clean formatting for transcripts, certificates, and exports.</p>
+          <form id="profileForm" class="stack-form">
+            <label>Student ID
+              <input type="text" name="id" id="profId" required />
+            </label>
+            <div class="form-grid-2">
+              <label>Last Name
+                <input type="text" name="lastName" id="profLast" required />
+              </label>
+              <label>First Name
+                <input type="text" name="firstName" id="profFirst" required />
+              </label>
+            </div>
+            <div class="form-grid-2">
+              <label>Middle Name (Optional)
+                <input type="text" name="middleName" id="profMiddle" />
+              </label>
+              <label>Required Units to Graduate
+                <input type="number" name="requiredUnits" id="profUnits" min="1" max="500" required />
+              </label>
+            </div>
+            <button type="submit" class="btn primary">Save Profile Changes</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Grade Modal -->
+  <div class="modal-backdrop" id="gradeModal">
+    <div class="modal">
+      <h3 id="modalTitle">Add Grade</h3>
+      <form id="gradeForm" class="stack-form">
+        <div class="form-grid-2">
+          <label>Year Level (1–6)
+            <input type="number" name="year" id="gYear" min="1" max="6" required />
+          </label>
+          <label>Semester (1–3)
+            <input type="number" name="semester" id="gSem" min="1" max="3" required />
+          </label>
+        </div>
+        <label>Course Code
+          <input type="text" name="code" id="gCode" placeholder="e.g. COMPROG1" required />
+        </label>
+        <div class="form-grid-2">
+          <label>Final Grade
+            <select name="grade" id="gGrade" required>
+              <option value="4">4.0</option>
+              <option value="3.5">3.5</option>
+              <option value="3">3.0</option>
+              <option value="2.5">2.5</option>
+              <option value="2">2.0</option>
+              <option value="1.5">1.5</option>
+              <option value="1">1.0</option>
+              <option value="0">0 (F/WF)</option>
+            </select>
+          </label>
+          <label>Units
+            <input type="number" name="units" id="gUnits" min="1" max="12" required />
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" id="closeModalBtn">Cancel</button>
+          <button type="submit" class="btn primary">Save Grade</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
